@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #fbf6ee;
+        --ink: #2a1215;
+        --font-display: system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        font-family: var(--font-display);
+      }
+      .scene-host {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="45"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- 8 Scenes (Total = 45.0s) -->
+      <div
+        id="host-hook"
+        class="clip scene-host"
+        data-composition-id="scene-hook"
+        data-track-kind="graphics"
+        data-track-index="0"
+        data-start="0"
+        data-duration="4"
+        data-composition-src="compositions/scene-hook.html"
+      ></div>
+      <div
+        id="host-reveal"
+        class="clip scene-host"
+        data-composition-id="scene-reveal"
+        data-track-kind="graphics"
+        data-track-index="0"
+        data-start="4"
+        data-duration="4"
+        data-composition-src="compositions/scene-reveal.html"
+      ></div>
+      <div
+        id="host-forecast"
+        class="clip scene-host"
+        data-composition-id="scene-forecast"
+        data-track-kind="graphics"
+        data-track-index="0"
+        data-start="8"
+        data-duration="7"
+        data-composition-src="compositions/scene-forecast.html"
+      ></div>
+      <div
+        id="host-weather-calendar"
+        class="clip scene-host"
+        data-composition-id="scene-weather-calendar"
+        data-track-kind="graphics"
+        data-track-index="0"
+        data-start="15"
+        data-duration="6"
+        data-composition-src="compositions/scene-weather-calendar.html"
+      ></div>
+      <div
+        id="host-timelines"
+        class="clip scene-host"
+        data-composition-id="scene-timelines"
+        data-track-kind="graphics"
+        data-track-index="0"
+        data-start="21"
+        data-duration="6"
+        data-composition-src="compositions/scene-timelines.html"
+      ></div>
+      <div
+        id="host-operations"
+        class="clip scene-host"
+        data-composition-id="scene-operations"
+        data-track-kind="graphics"
+        data-track-index="0"
+        data-start="27"
+        data-duration="6"
+        data-composition-src="compositions/scene-operations.html"
+      ></div>
+      <div
+        id="host-performance"
+        class="clip scene-host"
+        data-composition-id="scene-performance"
+        data-track-kind="graphics"
+        data-track-index="0"
+        data-start="33"
+        data-duration="7"
+        data-composition-src="compositions/scene-performance.html"
+      ></div>
+      <div
+        id="host-endcard"
+        class="clip scene-host"
+        data-composition-id="scene-endcard"
+        data-track-kind="graphics"
+        data-track-index="0"
+        data-start="40"
+        data-duration="5"
+        data-composition-src="compositions/scene-endcard.html"
+      ></div>
+
+      <!-- Audio: 45s Landscape BGM + UI SFX -->
+      <audio
+        id="audio-bgm"
+        class="clip"
+        src="assets/audio/bgm.wav"
+        data-start="0"
+        data-duration="45"
+        data-track-index="1"
+      ></audio>
+      <audio
+        id="audio-tick-1"
+        class="clip"
+        src="assets/audio/tick.wav"
+        data-start="1.1"
+        data-duration="0.12"
+        data-track-index="2"
+      ></audio>
+      <audio
+        id="audio-tick-2"
+        class="clip"
+        src="assets/audio/tick.wav"
+        data-start="8.0"
+        data-duration="0.12"
+        data-track-index="2"
+      ></audio>
+      <audio
+        id="audio-tick-3"
+        class="clip"
+        src="assets/audio/tick.wav"
+        data-start="9.1"
+        data-duration="0.12"
+        data-track-index="2"
+      ></audio>
+      <audio
+        id="audio-click-save"
+        class="clip"
+        src="assets/audio/click.wav"
+        data-start="11.1"
+        data-duration="0.14"
+        data-track-index="2"
+      ></audio>
+      <audio
+        id="audio-chime-save"
+        class="clip"
+        src="assets/audio/chime.wav"
+        data-start="11.35"
+        data-duration="1.4"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="audio-click-theme"
+        class="clip"
+        src="assets/audio/click.wav"
+        data-start="21.8"
+        data-duration="0.14"
+        data-track-index="2"
+      ></audio>
+      <audio
+        id="audio-chime-end"
+        class="clip"
+        src="assets/audio/chime.wav"
+        data-start="40.5"
+        data-duration="1.4"
+        data-track-index="3"
+      ></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

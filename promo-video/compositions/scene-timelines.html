@@ -1,0 +1,103 @@
+<template>
+  <style>
+    #root {
+      width: 1920px;
+      height: 1080px;
+      background: #fbf6ee;
+      color: #2a1215;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 120px;
+      overflow: hidden;
+    }
+    .title {
+      font-size: 56px;
+      font-weight: 800;
+      color: #631729;
+      margin-bottom: 44px;
+      letter-spacing: -0.02em;
+    }
+    .track {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      width: 1560px;
+    }
+    .slot-card {
+      background: #fffdf9;
+      border: 2px solid #e6d7c3;
+      border-radius: 26px;
+      padding: 36px 32px;
+      box-shadow: 0 14px 36px rgba(99, 23, 41, 0.07);
+    }
+    .slot-badge {
+      display: inline-block;
+      background: #fef0d1;
+      color: #8c4504;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .slot-time {
+      font-size: 28px;
+      font-weight: 700;
+      color: #735145;
+      margin-bottom: 24px;
+    }
+    .stat {
+      font-size: 40px;
+      font-weight: 800;
+      color: #631729;
+      margin-bottom: 10px;
+    }
+    .sub {
+      font-size: 28px;
+      color: #593b31;
+      font-weight: 600;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-timelines" data-start="13" data-duration="5" data-width="1920" data-height="1080">
+    <h2 id="tl-title" class="title">4 meal slots tracked daily</h2>
+    <div class="track">
+      <div class="slot-card">
+        <div class="slot-badge">Breakfast</div>
+        <div class="slot-time">06:30 – 09:00</div>
+        <div class="stat">184 / 190</div>
+        <div class="sub">Sold / Prepared</div>
+      </div>
+      <div class="slot-card">
+        <div class="slot-badge">Lunch</div>
+        <div class="slot-time">12:00 – 14:00</div>
+        <div class="stat">228 / 236</div>
+        <div class="sub">Sold / Prepared</div>
+      </div>
+      <div class="slot-card">
+        <div class="slot-badge">Snack</div>
+        <div class="slot-time">16:00 – 19:00</div>
+        <div class="stat">242 / 250</div>
+        <div class="sub">Sold / Prepared</div>
+      </div>
+      <div class="slot-card">
+        <div class="slot-badge">Dinner</div>
+        <div class="slot-time">20:00 – 23:00</div>
+        <div class="stat">179 / 185</div>
+        <div class="sub">Sold / Prepared</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#tl-title", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3 }, 0)
+      .fromTo(".slot-card", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.32, ease: "power3.out" }, 0.2)
+      .to(".slot-card", { borderColor: "#d97706", duration: 0.25, stagger: 0.32 }, 0.55);
+    window.__timelines["scene-timelines"] = tl;
+    tl.seek(0);
+  </script>
+</template>

@@ -1,0 +1,67 @@
+<template>
+  <style>
+    #root {
+      width: 1920px;
+      height: 1080px;
+      background: #fbf6ee;
+      color: #2a1215;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 140px;
+      overflow: hidden;
+    }
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      margin-bottom: 32px;
+    }
+    #end-logo {
+      height: 220px;
+      width: auto;
+    }
+    .wordmark {
+      font-size: 92px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #631729;
+    }
+    .tagline {
+      font-size: 38px;
+      font-weight: 700;
+      color: #b45d05;
+      margin-bottom: 44px;
+    }
+    .cta {
+      background: #631729;
+      color: #fffdf9;
+      padding: 22px 52px;
+      border-radius: 18px;
+      font-size: 30px;
+      font-weight: 700;
+      box-shadow: 0 14px 34px rgba(99, 23, 41, 0.25);
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-endcard" data-start="24" data-duration="4" data-width="1920" data-height="1080">
+    <div class="logo-wrap">
+      <img id="end-logo" src="assets/logo.png" alt="MealMind AI" />
+      <div id="end-wordmark" class="wordmark">MealMind AI</div>
+    </div>
+    <div id="end-tag" class="tagline">Predict Smart. Prepare Right. Waste Less.</div>
+    <div id="end-cta" class="cta">Open /plan • Start Forecasting</div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#end-logo", { scale: 0.75, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.4)" }, 0.1)
+      .fromTo("#end-wordmark", { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.35)
+      .fromTo("#end-tag", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power2.out" }, 0.7)
+      .fromTo("#end-cta", { y: 18, opacity: 0, scale: 0.95 }, { y: 0, opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, 1.0);
+    window.__timelines["scene-endcard"] = tl;
+    tl.seek(0);
+  </script>
+</template>

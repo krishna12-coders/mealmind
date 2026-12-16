@@ -1,0 +1,118 @@
+<template>
+  <style>
+    #root {
+      width: 1920px;
+      height: 1080px;
+      background: #2a1215;
+      color: #fbf6ee;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 140px;
+      position: relative;
+      overflow: hidden;
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 1120px;
+      margin-bottom: 32px;
+    }
+    .clock-pill {
+      background: #631729;
+      border: 2px solid #d97706;
+      color: #fef0d1;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .surplus-pill {
+      background: #422c11;
+      border: 2px solid #d97706;
+      color: #fcd34d;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .sheet {
+      width: 1120px;
+      background: #fffdf9;
+      color: #2a1215;
+      border-radius: 28px;
+      padding: 40px 48px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+      border: 2px solid #e6d7c3;
+    }
+    .sheet-title {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 24px;
+      color: #631729;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      border-radius: 16px;
+      background: #fbf6ee;
+      margin-bottom: 14px;
+      font-size: 30px;
+      font-weight: 700;
+    }
+    .qmark {
+      background: #f6e2e6;
+      color: #631729;
+      border: 2px dashed #8e2c42;
+      padding: 8px 28px;
+      border-radius: 12px;
+      font-size: 30px;
+      font-weight: 800;
+    }
+    .hook-headline {
+      margin-top: 40px;
+      font-size: 64px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fbf6ee;
+      text-align: center;
+    }
+    .accent {
+      color: #f59e0b;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-hook" data-start="0" data-duration="3" data-width="1920" data-height="1080">
+    <div id="hook-top" class="top-bar">
+      <div id="clock" class="clock-pill">06:02 AM • Kitchen Prep</div>
+      <div id="surplus" class="surplus-pill">Yesterday: +28 Surplus</div>
+    </div>
+
+    <div id="hook-sheet" class="sheet">
+      <div class="sheet-title">Breakfast (06:30 – 09:00)</div>
+      <div class="row"><span>Poha</span><span class="qmark">? portions</span></div>
+      <div class="row"><span>Idli Sambar</span><span class="qmark">? portions</span></div>
+      <div class="row"><span>Masala Dosa</span><span class="qmark">? portions</span></div>
+    </div>
+
+    <div id="hook-title" class="hook-headline">
+      How much to <span class="accent">cook today?</span>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hook-sheet", { scale: 0.98 }, { scale: 1, duration: 0.35, ease: "power3.out" }, 0)
+      .fromTo("#hook-title", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.2)
+      .to(".qmark", { scale: 1.08, duration: 0.18, yoyo: true, repeat: 1, ease: "power1.inOut" }, 1.1)
+      .to("#clock", { scale: 1.05, duration: 0.15, yoyo: true, repeat: 1 }, 1.4);
+    window.__timelines["scene-hook"] = tl;
+    tl.seek(0);
+  </script>
+</template>

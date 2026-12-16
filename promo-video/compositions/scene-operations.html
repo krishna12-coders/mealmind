@@ -1,0 +1,108 @@
+<template>
+  <style>
+    #root {
+      width: 1920px;
+      height: 1080px;
+      background: #fbf6ee;
+      color: #2a1215;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 140px;
+      overflow: hidden;
+    }
+    .kicker {
+      font-size: 26px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #b45d05;
+      margin-bottom: 12px;
+    }
+    .title {
+      font-size: 68px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #631729;
+      margin-bottom: 40px;
+    }
+    .ops-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+    .ops-card {
+      background: #fffdf9;
+      border: 2px solid #e6d7c3;
+      border-radius: 26px;
+      padding: 34px;
+      box-shadow: 0 12px 30px rgba(99, 23, 41, 0.08);
+    }
+    .ops-card.accent {
+      background: #631729;
+      border-color: #631729;
+      color: #fffdf9;
+    }
+    .ops-tag {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: 800;
+      background: #fef0d1;
+      color: #8c4504;
+      margin-bottom: 16px;
+    }
+    .ops-card.accent .ops-tag {
+      background: #d97706;
+      color: #fff;
+    }
+    .ops-h {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .ops-p {
+      font-size: 23px;
+      line-height: 1.45;
+      opacity: 0.9;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-operations" data-start="27" data-duration="6" data-width="1920" data-height="1080">
+    <div id="op-kicker" class="kicker">21 AI Modules • Full Kitchen Ecosystem</div>
+    <h1 id="op-title" class="title">From Prep Plan to Daily Execution</h1>
+    <div class="ops-grid">
+      <div class="ops-card">
+        <span class="ops-tag">METRIC GROCERY LIST</span>
+        <div class="ops-h">Exact kg, g, L &amp; mL</div>
+        <div class="ops-p">Converts approved dishes into bazaar-ready raw materials with one-click copy &amp; inventory reorder alerts.</div>
+      </div>
+      <div class="ops-card accent">
+        <span class="ops-tag">MEALMIND AI COPILOT</span>
+        <div class="ops-h">SQLite-Grounded Assistant</div>
+        <div class="ops-p">Answers prep, stockout, seasonal &amp; wastage questions from real data—never auto-approves without confirmation.</div>
+      </div>
+      <div class="ops-card">
+        <span class="ops-tag">SEASONAL &amp; COMBO AI</span>
+        <div class="ops-h">365-Day All-Season Learning</div>
+        <div class="ops-p">Summer, Monsoon, Post-monsoon &amp; Winter popularity trends + Pair Correlation (r) &amp; BCG Menu Optimizer.</div>
+      </div>
+      <div class="ops-card">
+        <span class="ops-tag">HANDOVER + CSV + PWA</span>
+        <div class="ops-h">Manager ↔ Owner Control</div>
+        <div class="ops-p">Add/Merge or Overwrite CSV, inline web editor, shift handover log, and installable Desktop/Mobile PWA.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#op-kicker", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power2.out" }, 0)
+      .fromTo("#op-title", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.1)
+      .fromTo(".ops-card", { y: 28, opacity: 0, scale: 0.97 }, { y: 0, opacity: 1, scale: 1, duration: 0.4, stagger: 0.12, ease: "power3.out" }, 0.35);
+    window.__timelines["scene-operations"] = tl;
+    tl.seek(0);
+  </script>
+</template>

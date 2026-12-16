@@ -1,0 +1,213 @@
+<template>
+  <style>
+    #root {
+      width: 1920px;
+      height: 1080px;
+      background: #fbf6ee;
+      color: #2a1215;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 70px 140px;
+      position: relative;
+      overflow: hidden;
+    }
+    .headline {
+      font-size: 52px;
+      font-weight: 800;
+      color: #631729;
+      margin-bottom: 32px;
+      letter-spacing: -0.02em;
+    }
+    .panel {
+      width: 1440px;
+      background: #fffdf9;
+      border: 2px solid #e6d7c3;
+      border-radius: 28px;
+      padding: 36px 44px;
+      box-shadow: 0 20px 50px rgba(99, 23, 41, 0.09);
+      position: relative;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 28px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid #f4eadb;
+    }
+    .slider-box {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .slider-label {
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .slider-track {
+      width: 340px;
+      height: 16px;
+      border-radius: 999px;
+      background: #f4eadb;
+      position: relative;
+    }
+    .slider-fill {
+      height: 100%;
+      width: 100%;
+      transform-origin: left center;
+      border-radius: 999px;
+      background: #631729;
+    }
+    .slider-thumb {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #d97706;
+      border: 4px solid #fffdf9;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      position: absolute;
+      top: -9px;
+      left: 0;
+    }
+    .save-btn {
+      background: #631729;
+      color: #fffdf9;
+      padding: 16px 36px;
+      border-radius: 16px;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .table-row {
+      display: grid;
+      grid-template-columns: 200px 1fr 140px 250px 190px;
+      align-items: center;
+      padding: 20px 18px;
+      border-radius: 16px;
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      background: #fbf6ee;
+    }
+    .slot-pill {
+      background: #fef0d1;
+      color: #8c4504;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 28px;
+      font-weight: 700;
+      text-align: center;
+      width: fit-content;
+    }
+    .rec-pill {
+      background: #fef0d1;
+      border: 2px solid #fadd9e;
+      color: #2a1215;
+      padding: 8px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      width: fit-content;
+    }
+    .saved-badge {
+      background: #631729;
+      color: #fffdf9;
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: 28px;
+      font-weight: 700;
+      width: fit-content;
+      opacity: 0;
+    }
+    #cursor {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      z-index: 20;
+      left: 160px;
+      top: 160px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-forecast" data-start="6" data-duration="7" data-width="1920" data-height="1080">
+    <div id="fc-title" class="headline">Item-wise demand + live buffer</div>
+
+    <div id="fc-panel" class="panel">
+      <div class="controls">
+        <div class="slider-box">
+          <span class="slider-label">Buffer: <span id="buf-pct" style="color:#b45d05;">+5%</span></span>
+          <div class="slider-track">
+            <div id="buf-fill" class="slider-fill"></div>
+            <div id="buf-thumb" class="slider-thumb"></div>
+          </div>
+        </div>
+        <div id="save-btn" class="save-btn">Save Plan</div>
+      </div>
+
+      <div class="table-row">
+        <span class="slot-pill">Breakfast</span>
+        <span>Poha</span>
+        <span>47</span>
+        <span id="rec-1" class="rec-pill">49 (+2)</span>
+        <span class="saved-badge">Saved ✓</span>
+      </div>
+      <div class="table-row">
+        <span class="slot-pill">Lunch</span>
+        <span>Dal Rice Bowl</span>
+        <span>72</span>
+        <span id="rec-2" class="rec-pill">76 (+4)</span>
+        <span class="saved-badge">Saved ✓</span>
+      </div>
+      <div class="table-row">
+        <span class="slot-pill">Snack</span>
+        <span>Samosa</span>
+        <span>80</span>
+        <span id="rec-3" class="rec-pill">84 (+4)</span>
+        <span class="saved-badge">Saved ✓</span>
+      </div>
+
+      <svg id="cursor" viewBox="0 0 32 32" fill="none">
+        <path d="M4 2L26 14L15 17L11 28L4 2Z" fill="#2a1215" stroke="#fffdf9" stroke-width="2.5" stroke-linejoin="round" />
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    gsap.set("#buf-thumb", { x: 45 });
+    gsap.set("#buf-fill", { scaleX: 0.17 });
+    tl.fromTo("#fc-title", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3 }, 0)
+      .fromTo("#fc-panel", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.1)
+      // Cursor moves to slider thumb
+      .to("#cursor", { x: 255, y: -102, duration: 0.55, ease: "power2.inOut" }, 0.8)
+      // Slide to +10%
+      .to("#cursor", { x: 315, duration: 0.45, ease: "power2.inOut" }, 1.6)
+      .to("#buf-thumb", { x: 108, duration: 0.45, ease: "power2.inOut" }, 1.6)
+      .to("#buf-fill", { scaleX: 0.36, duration: 0.45, ease: "power2.inOut" }, 1.6)
+      .call(() => {
+        document.getElementById("buf-pct").textContent = "+10%";
+        document.getElementById("rec-1").textContent = "52 (+5)";
+        document.getElementById("rec-2").textContent = "79 (+7)";
+        document.getElementById("rec-3").textContent = "88 (+8)";
+      }, null, 2.0)
+      // Slide to +15%
+      .to("#cursor", { x: 375, duration: 0.45, ease: "power2.inOut" }, 2.7)
+      .to("#buf-thumb", { x: 170, duration: 0.45, ease: "power2.inOut" }, 2.7)
+      .to("#buf-fill", { scaleX: 0.53, duration: 0.45, ease: "power2.inOut" }, 2.7)
+      .call(() => {
+        document.getElementById("buf-pct").textContent = "+15%";
+        document.getElementById("rec-1").textContent = "54 (+7)";
+        document.getElementById("rec-2").textContent = "83 (+11)";
+        document.getElementById("rec-3").textContent = "92 (+12)";
+      }, null, 3.1)
+      // Cursor moves to Save Plan button and clicks
+      .to("#cursor", { x: 1120, y: -115, duration: 0.7, ease: "power2.inOut" }, 4.1)
+      .to("#save-btn", { scale: 0.94, duration: 0.1, yoyo: true, repeat: 1 }, 5.1)
+      .to("#save-btn", { backgroundColor: "#b45d05", duration: 0.2 }, 5.25)
+      .to(".saved-badge", { opacity: 1, duration: 0.25, stagger: 0.08 }, 5.35);
+
+    window.__timelines["scene-forecast"] = tl;
+    tl.seek(0);
+  </script>
+</template>

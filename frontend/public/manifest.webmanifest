@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "MealMind — Kitchen Prep Planner",
+  "short_name": "MealMind",
+  "description": "AI demand forecasting, kitchen prep planner, seasonal intelligence, and Manager-Owner handover.",
+  "start_url": "/plan",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fbf6ee",
+  "theme_color": "#631729",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+<template>
+  <style>
+    #root {
+      width: 1920px;
+      height: 1080px;
+      background: #fbf6ee;
+      color: #2a1215;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 140px;
+      overflow: hidden;
+    }
+    .kicker {
+      font-size: 28px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #b45d05;
+      margin-bottom: 14px;
+    }
+    .title {
+      font-size: 76px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #631729;
+      margin-bottom: 44px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      width: 1440px;
+    }
+    .kpi {
+      background: #fffdf9;
+      border: 2px solid #e6d7c3;
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 12px 32px rgba(99, 23, 41, 0.08);
+    }
+    .kpi.primary {
+      background: #631729;
+      border-color: #631729;
+      color: #fffdf9;
+    }
+    .kpi.saffron {
+      background: #fffaf0;
+      border-color: #fadd9e;
+    }
+    .kpi-label {
+      font-size: 28px;
+      font-weight: 600;
+      opacity: 0.85;
+      margin-bottom: 12px;
+    }
+    .kpi-val {
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-reveal" data-start="3" data-duration="3" data-width="1920" data-height="1080">
+    <div id="rev-kicker" class="kicker">AI Kitchen Decision Support</div>
+    <h1 id="rev-title" class="title">Meet MealMind AI</h1>
+    <div id="rev-kpis" class="kpi-grid">
+      <div class="kpi primary">
+        <div class="kpi-label">Planned (Next Day)</div>
+        <div class="kpi-val">861 portions</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Last Day Served</div>
+        <div class="kpi-val">833 sold</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Mumbai Weather</div>
+        <div class="kpi-val">27.3°C • Clear</div>
+      </div>
+      <div class="kpi saffron">
+        <div class="kpi-label">Avg Error (MAE)</div>
+        <div class="kpi-val">±4.6 portions</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#rev-kicker", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "power2.out" }, 0)
+      .fromTo("#rev-title", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.1)
+      .fromTo(".kpi", { y: 30, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.35, stagger: 0.08, ease: "power3.out" }, 0.35);
+    window.__timelines["scene-reveal"] = tl;
+    tl.seek(0);
+  </script>
+</template>

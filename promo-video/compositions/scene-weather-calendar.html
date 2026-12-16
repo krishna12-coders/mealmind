@@ -1,0 +1,171 @@
+<template>
+  <style>
+    #root {
+      width: 1920px;
+      height: 1080px;
+      background: #fbf6ee;
+      color: #2a1215;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 140px;
+      overflow: hidden;
+    }
+    .kicker {
+      font-size: 26px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #b45d05;
+      margin-bottom: 12px;
+    }
+    .title {
+      font-size: 68px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #631729;
+      margin-bottom: 40px;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 32px;
+    }
+    .panel {
+      background: #fffdf9;
+      border: 2px solid #e6d7c3;
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: 0 12px 32px rgba(99, 23, 41, 0.08);
+    }
+    .panel-title {
+      font-size: 30px;
+      font-weight: 800;
+      color: #631729;
+      margin-bottom: 20px;
+    }
+    .legend {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .pill.sun { background: #ffe4e6; color: #be123c; }
+    .pill.nat { background: #fef0d1; color: #b45d05; }
+    .pill.cust { background: #f3e8ff; color: #6b21a8; }
+    .pill.camp { background: #dcfce7; color: #166534; }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .day {
+      padding: 14px 0;
+      border-radius: 14px;
+      background: #fbf6ee;
+      color: #2a1215;
+    }
+    .day.sel { background: #631729; color: #fff; }
+    .day.sun { background: #ffe4e6; color: #be123c; }
+    .day.nat { background: #fef0d1; color: #b45d05; }
+    .day.cust { background: #f3e8ff; color: #6b21a8; }
+    .sky-box {
+      border-radius: 20px;
+      padding: 24px 28px;
+      background: linear-gradient(135deg, #3b1c2a, #6e2d2c, #b45d05);
+      color: #fffdf9;
+      margin-bottom: 22px;
+    }
+    .sky-temp { font-size: 56px; font-weight: 800; }
+    .sky-meta { font-size: 22px; opacity: 0.9; margin-top: 4px; }
+    .hum-box {
+      border-radius: 20px;
+      border: 2px solid #fde68a;
+      background: #fffbeb;
+      padding: 22px 26px;
+    }
+    .hum-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 24px;
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 14px;
+    }
+    .bar-bg {
+      height: 18px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      position: relative;
+    }
+    .z-g { width: 55%; background: #16a34a; }
+    .z-y { width: 20%; background: #eab308; }
+    .z-r { width: 25%; background: #e11d48; }
+    .spoil {
+      margin-top: 16px;
+      font-size: 21px;
+      font-weight: 600;
+      color: #593b31;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-weather-calendar" data-start="15" data-duration="6" data-width="1920" data-height="1080">
+    <div id="wc-kicker" class="kicker">Context &amp; Climate Intelligence</div>
+    <h1 id="wc-title" class="title">Smart Calendar &amp; Live Humidity Meter</h1>
+    <div class="split">
+      <div id="wc-cal" class="panel">
+        <div class="panel-title">Prep Calendar • December 2026</div>
+        <div class="legend">
+          <span class="pill sun">Sundays</span>
+          <span class="pill nat">National Holidays</span>
+          <span class="pill cust">Custom Holidays</span>
+          <span class="pill camp">Campus Events</span>
+        </div>
+        <div class="cal-grid">
+          <div class="day sun">6</div><div class="day">7</div><div class="day">8</div><div class="day">9</div><div class="day cust">10</div><div class="day">11</div><div class="day">12</div>
+          <div class="day sun">13</div><div class="day">14</div><div class="day">15</div><div class="day">16</div><div class="day">17</div><div class="day sel">18</div><div class="day">19</div>
+          <div class="day sun">20</div><div class="day">21</div><div class="day">22</div><div class="day">23</div><div class="day">24</div><div class="day nat">25</div><div class="day">26</div>
+        </div>
+      </div>
+
+      <div id="wc-sky" class="panel">
+        <div class="sky-box">
+          <div class="sky-meta">MUMBAI • EVENING SKY MOTION</div>
+          <div class="sky-temp">27.4°C • Clear</div>
+          <div class="sky-meta">Time-of-day sky adapts: Morning / Day / Evening / Night</div>
+        </div>
+        <div class="hum-box">
+          <div class="hum-head">
+            <span>Humidity Meter (Green / Yellow / Red)</span>
+            <span>68% Moderate</span>
+          </div>
+          <div class="bar-bg">
+            <div class="z-g"></div><div class="z-y"></div><div class="z-r"></div>
+          </div>
+          <div class="spoil">Food Degradation Alert: Monitor dairy, paneer &amp; fried snacks batch size.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#wc-kicker", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power2.out" }, 0)
+      .fromTo("#wc-title", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.1)
+      .fromTo("#wc-cal", { x: -32, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.35)
+      .fromTo("#wc-sky", { x: 32, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.45);
+    window.__timelines["scene-weather-calendar"] = tl;
+    tl.seek(0);
+  </script>
+</template>

@@ -1,7 +1,34 @@
-const BASE = '/api';
+const LIVE_BACKEND_API = 'https://mealmind-api-xmp7.onrender.com/api';
+
+export function getApiBaseUrl() {
+  const saved = typeof window !== 'undefined' ? localStorage.getItem('mealmind_api_base') : '';
+  if (saved && saved.trim()) {
+    const clean = saved.trim().replace(/\/+$/, '');
+    return clean.endsWith('/api') ? clean : `${clean}/api`;
+  }
+  if (import.meta.env.VITE_API_BASE_URL) {
+    const envUrl = String(import.meta.env.VITE_API_BASE_URL).trim().replace(/\/+$/, '');
+    return envUrl.endsWith('/api') ? envUrl : `${envUrl}/api`;
+  }
+  const isNative = typeof window !== 'undefined' && Boolean(window.Capacitor?.isNativePlatform?.());
+  const isLocalBrowser =
+    typeof window !== 'undefined' &&
+    !isNative &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+  return isLocalBrowser ? '/api' : LIVE_BACKEND_API;
+}
+
+export function setApiBaseUrl(url) {
+  if (typeof window === 'undefined') return;
+  if (!url || !url.trim()) {
+    localStorage.removeItem('mealmind_api_base');
+  } else {
+    localStorage.setItem('mealmind_api_base', url.trim());
+  }
+}
 
 async function request(path, options = {}) {
-  const res = await fetch(`${BASE}${path}`, options);
+  const res = await fetch(`${getApiBaseUrl()}${path}`, options);
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     throw new Error(data.detail || `Request failed (${res.status})`);
@@ -34,7 +61,9 @@ export const api = {
     request(`/previous-day${buildQuery({ target_date: targetDate, branch_id: branchId })}`),
   getPublicApis: () => request('/public-apis'),
   resetSampleData: () => request('/data/reset-sample', { method: 'POST' }),
-  exportCsvUrl: '/api/data/export',
+  get exportCsvUrl() {
+    return `${getApiBaseUrl()}/data/export`;
+  },
   getWeather: (targetDate, city) =>
     request(`/weather${buildQuery({ target_date: targetDate, city: city || 'Mumbai' })}`),
 

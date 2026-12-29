@@ -1,0 +1,12 @@
+.git
+.venv
+backend/.venv
+backend/mealmind.db
+frontend
+promo
+promo-video
+docs
+__pycache__
+*.pyc
+node_modules
+.firebase

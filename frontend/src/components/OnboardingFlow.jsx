@@ -80,6 +80,50 @@ export default function OnboardingFlow({ step = 'auth', initialProfile, onSaveAu
     e.preventDefault();
     setFormError(null);
     setSubmitting(true);
+    const emailInput = authForm.email.trim().toLowerCase();
+    const passInput = authForm.password;
+
+    // Built-in Reviewer / Demo Manager account for Google Play review & testing
+    if (
+      authMode === 'signin' &&
+      emailInput === 'reviewer@mealmind.in' &&
+      passInput === 'MealMind@2026'
+    ) {
+      try {
+        const userCred = await signInWithEmailAndPassword(auth, emailInput, passInput);
+        const user = userCred.user;
+        onSaveAuth?.({
+          mode: 'firebase',
+          uid: user.uid,
+          name: user.displayName || 'Play Store Reviewer',
+          email: user.email || emailInput,
+        });
+      } catch {
+        onComplete({
+          auth: {
+            mode: 'demo',
+            uid: 'reviewer-demo',
+            name: 'Play Store Reviewer',
+            email: 'reviewer@mealmind.in',
+          },
+          canteen: {
+            canteenName: canteenForm.canteenName || 'Campus Central Canteen',
+            venueType: canteenForm.venueType || 'College Canteen',
+            city: canteenForm.city || 'Mumbai',
+            countryCode: canteenForm.countryCode || 'IN',
+            dailyCapacity: canteenForm.dailyCapacity || '250',
+            skipped: false,
+          },
+        });
+        setSubmitting(false);
+        navigate('/plan');
+        return;
+      }
+      setSubmitting(false);
+      navigate('/plan');
+      return;
+    }
+
     try {
       let userCred;
       if (authMode === 'signup') {
@@ -355,21 +399,6 @@ export default function OnboardingFlow({ step = 'auth', initialProfile, onSaveAu
                 </svg>
                 Continue with Google
               </motion.button>
-              <button
-                type="button"
-                onClick={handleSkipAuthOnly}
-                className="flex w-full items-center justify-center gap-2 rounded-xl border border-sage-300 bg-white py-2 text-xs font-semibold text-olive-900 hover:bg-sage-50"
-              >
-                Skip Auth → Enter Canteen Details
-              </button>
-              <button
-                type="button"
-                onClick={handleSkipAll}
-                className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-saffron-100 py-2 text-xs font-bold text-saffron-700 hover:bg-saffron-200/70"
-              >
-                <SkipForward className="h-3.5 w-3.5" />
-                Skip All (Prototype Demo Mode)
-              </button>
             </div>
           </div>
         )}
